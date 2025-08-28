@@ -307,7 +307,7 @@ def addScore_post(request):
     username = request.POST["username"]
     score = request.POST["score"]
 
-    # s = Score()
+    s = 1
     # s.date = date
     # s.task_id= task
     # s.username_id = username
