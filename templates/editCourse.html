@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit Course</h4>
+        </div>
+        <div class="card-body">
+            <form action="/myApp/editCourse_post/" method="post">
+                {% csrf_token %}
+                <input type="hidden" value="{{ data.id }}" name="id">
+                <!-- Title -->
+                <div class="mb-3">
+                    <label class="form-label">Course Title</label>
+                    <input type="text" class="form-control" placeholder="Enter course title" value="{{ data.title }}" name="title" required>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="4"   placeholder="Enter course description"  name="description" required>{{ data.description }}</textarea>
+                </div>
+
+                <!-- Logo -->
+                <div class="mb-3">
+                    <label class="form-label">Course Logo</label>
+                    <input type="file" class="form-control" accept="image/*"  name="logo">
+                    <img src="{{ data.logo }}" height="100" width="100">
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Score</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add Score</h4>
+        </div>
+        <div class="card-body">
+            <form action="/myApp/addScore_post/" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+            <!-- Title -->
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="text" class="form-control" placeholder="Enter date" name="date" value="{{ data.date }}" required>
+                </div>
+                <!-- Portion -->
+                <div class="mb-3">
+                    <label class="form-label">Task</label>
+                    <select class="form-select" name="task" required>
+                          {% for i in data %}
+                             <option value="{{ i.id }}">{{ i.title }}</option>
+                        {% endfor %}
+                        <!-- Dynamically load from backend -->
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" placeholder="Enter username" name="username" value="{{ data.username }}" required>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Score</label>
+                    <input type="text" name="score" class="form-control"  required>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Add Score</button>
+                </div>
+            </form>
+            {% for i in messages %}
+                {{ i }}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

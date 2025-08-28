@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+</head>
+<body style="margin:0; font-family:Arial, sans-serif; background:url('https://i.pinimg.com/736x/7a/be/d3/7abed38ffc04efc52e3a2b99e7b888df.jpg') no-repeat center center fixed; background-size:cover;">
+
+<div style="background-color:rgba(0, 71, 133, 0.9); position:fixed; top:0; left:0; width:100%; height:100%;">
+    <div style="display:flex; justify-content:center; align-items:center; height:100%; color:white; flex-wrap:wrap; padding:20px;">
+
+        <!-- Left branding -->
+        <div style="text-align:right; padding-right:40px; min-width:250px;">
+            <div style="font-size: 70px; font-weight: 700; color: white; margin-bottom: 10px;">LURN<span style="color: GREY;">ZO</span></div>
+            <p style="margin-top:10px; font-size:1rem; color:#d0d0d0;">Login to continue</p>
+        </div>
+
+        <!-- Right form box -->
+        <div style="display:flex; border-left:2px solid rgba(255, 255, 255, 0.3); padding:50px; gap:60px; min-width:280px;">
+            <form action="/myApp/login_post/" method="post">
+                {% csrf_token %}
+            <div style="padding-left:40px; display:flex; flex-direction:column; justify-content:center;">
+
+                <!-- Username -->
+                <label style="font-size:0.95rem; margin-bottom:5px;">Username</label>
+                <input type="text" name='username' placeholder="Enter username"
+                    style="width:100%; max-width:250px; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; font-size:0.95rem;">
+
+                <!-- Password -->
+                <label style="font-size:0.95rem; margin-bottom:5px;">Password</label>
+                <input type="password" name="password" placeholder="Enter password"
+                    style="width:100%; max-width:250px; padding:10px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px; font-size:0.95rem;">
+
+                <!-- Login Button -->
+                <button type="submit"
+                    style="width:100%; max-width:250px; padding:10px; background-color:rgba(112,128,128,0.27); color:white; border:none; border-radius:5px; font-size:1rem; cursor:pointer; margin-bottom:10px;">
+                    Login
+                </button>
+                {% for i in messages %}
+                    {{ i }}
+                {% endfor %}
+                <!-- Forgot Password link -->
+                <a href="#" style="font-size:0.9rem; color:#66b3ff; text-align:center; text-decoration:none;">Forgot Password?</a>
+            </div>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- Responsive tweaks -->
+<style>
+@media (max-width: 768px) {
+    body div[style*="display:flex; justify-content:center; align-items:center;"] {
+        flex-direction: column;
+        text-align: center !important;
+    }
+    body div[style*="border-left:2px solid"] {
+        border-left: none !important;
+        padding: 20px !important;
+        gap: 20px !important;
+    }
+    body div[style*="text-align:right"] {
+        text-align: center !important;
+        padding-right: 0 !important;
+    }
+}
+</style>
+
+</body>
+</html>
